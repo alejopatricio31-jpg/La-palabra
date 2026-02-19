@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refugio Bíblico | Encuentra Paz en la Palabra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primario: #5d7ea7;
+            --secundario: #a2b9d6;
+            --acento: #f39c12;
+            --blanco: #ffffff;
+            --texto: #34495e;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1470') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--texto);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .overlay {
+            background: rgba(255, 255, 255, 0.82); /* Efecto de transparencia suave */
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: var(--blanco);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 50px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h1 { color: var(--primario); font-weight: 300; letter-spacing: 2px; margin-bottom: 5px; }
+        .subtitle { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 25px; }
+        
+        textarea {
+            width: 100%;
+            height: 120px;
+            border: 1px solid var(--secundario);
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+            background: #fdfdfd;
+        }
+
+        textarea:focus { border-color: var(--primario); box-shadow: 0 0 10px rgba(93, 126, 167, 0.2); }
+
+        .btn-principal {
+            background: var(--primario);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-principal:hover { transform: translateY(-2px); background: #4a6a8d; }
+
+        #resultado {
+            margin-top: 35px;
+            display: none;
+            padding: 25px;
+            border-radius: 15px;
+            background: #f8f9fa;
+            border-left: 5px solid var(--primario);
+            animation: slideUp 0.6s ease;
+        }
+
+        .historia { font-size: 1.2rem; line-height: 1.7; margin-bottom: 20px; color: #2c3e50; }
+        .versiculo { font-weight: bold; color: var(--primario); font-size: 1.1rem; display: block; }
+
+        .acciones {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn-accion {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--primario);
+            font-size: 1.3rem;
+            transition: 0.3s;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-accion:hover { background: var(--primario); color: white; border-color: var(--primario); }
+
+        .footer-donacion {
+            margin-top: auto;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .btn-cafecito {
+            color: #555;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-cafecito:hover { background: #eee; border-color: #999; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <div class="container">
+        <i class="fas fa-dove" style="color: var(--secundario); font-size: 2rem;"></i>
+        <h1>Refugio Bíblico</h1>
+        <p class="subtitle">Escribe tu sentir y deja que la Palabra te abrace</p>
+        
+        <textarea id="sentimiento" placeholder="Me siento solo, cansado, con miedo, alegre..."></textarea>
+        
+        <button class="btn-principal" onclick="procesar()">Recibir Palabra</button>
+
+        <div id="resultado">
+            <div id="textoResultado" class="historia"></div>
+            <div id="citaResultado" class="versiculo"></div>
+            
+            <div class="acciones">
+                <button class="btn-accion" onclick="leerEnVozAlta()" title="Escuchar"><i class="fas fa-volume-up"></i></button>
+                <button class="btn-accion" onclick="compartir('whatsapp')" title="WhatsApp"><i class="fab fa-whatsapp"></i></button>
+                <button class="btn-accion" onclick="compartir('facebook')" title="Facebook"><i class="fab fa-facebook"></i></button>
+                <button class="btn-accion" onclick="compartir('twitter')" title="Twitter"><i class="fab fa-twitter"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-donacion">
+        <a href="https://cafecito.app/lapalabra" target="_blank" class="btn-cafecito">
+            <i class="fas fa-heart" style="color: #e74c3c;"></i> Si quieres ayudar a extender la Palabra, puedes colaborar aquí.
+        </a>
+    </div>
+</div>
+
+<script>
+    const datos = {
+        "ansiedad": { p: "Marta", h: "estaba abrumada y preocupada por todos los detalles del servicio", v: "Marta, Marta, afanada y turbada estás con muchas cosas... pero una sola es necesaria. - Lucas 10:41-42" },
+        "miedo": { p: "Josué", h: "tenía que liderar a un pueblo entero hacia una tierra desconocida", v: "Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes. - Josué 1:9" },
+        "tristeza": { p: "Ana", h: "lloraba amargamente por un anhelo de su corazón que no se cumplía", v: "Jehová está cerca de los quebrantados de corazón y salva a los de espíritu abatido. - Salmos 34:18" },
+        "solo": { p: "Elías", h: "sentía que era el único fiel que quedaba y se escondió en una cueva", v: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo. - Isaías 41:10" },
+        "cansado": { p: "Jesús", h: "en su humanidad, estuvo agotado y durmió en medio de una tormenta", v: "Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar. - Mateo 11:28" },
+        "culpa": { p: "Pedro", h: "sintió un dolor inmenso tras haber negado a su maestro", v: "Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados. - 1 Juan 1:9" },
+        "alegre": { p: "David", h: "desbordaba gozo por las maravillas de Dios y danzó con todas sus fuerzas", v: "Me mostrarás la senda de la vida; en tu presencia hay plenitud de gozo. - Salmos 16:11" },
+        "duda": { p: "Tomás", h: "necesitaba ver para creer en medio de la incertidumbre", v: "Bienaventurados los que no vieron, y creyeron. - Juan 20:29" }
+    };
+
+    function procesar() {
+        const input = document.getElementById('sentimiento').value.toLowerCase();
+        let encontrado = null;
+
+        for (let clave in datos) {
+            if (input.includes(clave)) { encontrado = datos[clave]; break; }
+        }
+
+        const resDiv = document.getElementById('resultado');
+        const txt = document.getElementById('textoResultado');
+        const cita = document.getElementById('citaResultado');
+
+        if (encontrado) {
+            txt.innerHTML = `Recuerda que <strong>${encontrado.p}</strong> se sintió igual cuando ${encontrado.h}.`;
+            cita.innerText = encontrado.v;
+        } else {
+            txt.innerText = "Recuerda que muchos hombres y mujeres de fe pasaron por procesos difíciles, pero Dios nunca los abandonó.";
+            cita.innerText = "Echa sobre Jehová tu carga, y él te sustentará. - Salmos 55:22";
+        }
+        resDiv.style.display = "block";
+    }
+
+    function leerEnVozAlta() {
+        const texto = document.getElementById('textoResultado').innerText + ". " + document.getElementById('citaResultado').innerText;
+        const mensaje = new SpeechSynthesisUtterance(texto);
+        mensaje.lang = 'es-ES';
+        window.speechSynthesis.speak(mensaje);
+    }
+
+    function compartir(plataforma) {
+        const texto = encodeURIComponent("Encontré una palabra de aliento en Refugio Bíblico: " + document.getElementById('citaResultado').innerText);
+        const urlApp = window.location.href;
+        const urls = {
+            whatsapp: `https://api.whatsapp.com/send?text=${texto}%20${urlApp}`,
+            facebook: `https://www.facebook.com/sharer/sharer.php?u=${urlApp}`,
+            twitter: `https://twitter.com/intent/tweet?text=${texto}&url=${urlApp}`
+        };
+        window.open(urls[plataforma], '_blank');
+    }
+</script>
+
+</body>
+</html>
